@@ -1,5 +1,6 @@
 import express from "express";
 import { protectRoute } from "../middleware/auth.middleware.js";
+import { validateObjectId } from "../middleware/validateObjectId.js";
 import {
   acceptFriendRequest,
   getFriendRequests,
@@ -20,8 +21,8 @@ router.get("/friends", getMyFriends);
 
 router.put("/profile", updateProfile);
 
-router.post("/friend-request/:id", sendFriendRequest);
-router.put("/friend-request/:id/accept", acceptFriendRequest);
+router.post("/friend-request/:id", validateObjectId(), sendFriendRequest);
+router.put("/friend-request/:id/accept", validateObjectId(), acceptFriendRequest);
 
 router.get("/friend-requests", getFriendRequests);
 router.get("/outgoing-friend-requests", getOutgoingFriendReqs);

@@ -26,7 +26,7 @@ const App = () => {
   if (isLoading) return <PageLoader />;
 
   return (
-    <div className="h-screen" data-theme={theme}>
+    <div className="min-h-dvh" data-theme={theme}>
       <Routes>
         <Route
           path="/"
@@ -135,6 +135,7 @@ const App = () => {
 
 
 
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <Toaster />

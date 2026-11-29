@@ -32,3 +32,21 @@
 .str-chat__message-input {
   border-top: 1px solid #ddd;
 }
+
+/* mobile: use the full screen for the chat */
+@media (max-width: 640px) {
+  .str-chat__channel {
+    align-items: stretch;
+  }
+
+  .str-chat__container {
+    height: 100% !important;
+    border-radius: 0;
+  }
+}
+
+/* long links (such as call links) must wrap instead of widening the page */
+.str-chat__message-text,
+.str-chat__message-text-inner {
+  overflow-wrap: anywhere;
+}
