@@ -31,14 +31,14 @@ const Navbar = ({ onMenuClick, showMenu = true }) => {
           {/* LOGO - ONLY IN CHAT PAGE */}
           {isChatPage && (
             <Link to="/" className="flex items-center gap-2.5">
-              <VideoIcon className="size-9 text-primary" />
-              <span className="text-2xl sm:text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary tracking-wider">
+              <VideoIcon className="size-7 sm:size-9 text-primary" />
+              <span className="text-xl sm:text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary tracking-wider">
                 PolyChat
               </span>
             </Link>
           )}
 
-          <div className="flex items-center gap-3 sm:gap-4 ml-auto">
+          <div className="flex items-center gap-1 sm:gap-4 ml-auto">
             <Link to="/notifications">
               <button className="btn btn-ghost btn-circle" aria-label="Notifications">
                 <BellIcon className="h-6 w-6 text-base-content opacity-70" />
