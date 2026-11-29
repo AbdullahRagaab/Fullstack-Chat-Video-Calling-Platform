@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getAuthUser, updateProfile, getUserFriends } from "../lib/api";
 import FriendCard from "../components/FriendCard";
+import Avatar from "../components/Avatar";
+import { randomAvatarUrl } from "../lib/utils";
 import NoFriendsFound from "../components/NoFriendsFound";
 import { ShuffleIcon } from "lucide-react";
 import toast from "react-hot-toast";
@@ -65,8 +67,7 @@ const ProfilePage = () => {
   };
 
   const handleRandomAvatar = () => {
-    const idx = Math.floor(Math.random() * 100) + 1; // 1-100
-    const randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`;
+    const randomAvatar = randomAvatarUrl();
     setFormData((prev) => ({ ...prev, profilePic: randomAvatar }));
     toast.success("Random avatar generated!");
   };
@@ -84,9 +85,9 @@ const ProfilePage = () => {
       <div className="card bg-base-200 p-6 flex flex-col md:flex-row gap-6">
         <div className="flex flex-col items-center gap-2">
           <div className="avatar size-24 rounded-full">
-            <img
-              src={formData.profilePic || profile?.profilePic || "default-avatar.png"}
-              alt={formData.fullName || profile?.fullName || "User"}
+            <Avatar
+              src={formData.profilePic || profile?.profilePic}
+              name={formData.fullName || profile?.fullName}
             />
           </div>
           {editMode && (

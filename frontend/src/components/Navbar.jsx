@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router";
 import useAuthUser from "../hooks/useAuthUser";
 import { BellIcon, LogOutIcon, VideoIcon, MenuIcon } from "lucide-react";
 import ThemeSelector from "./ThemeSelector";
+import Avatar from "./Avatar";
 import useLogout from "../hooks/useLogout";
 
 const Navbar = ({ onMenuClick, showMenu = true }) => {
@@ -48,11 +49,7 @@ const Navbar = ({ onMenuClick, showMenu = true }) => {
 
             <div className="avatar">
               <div className="w-9 rounded-full">
-                <img
-                  src={authUser?.profilePic}
-                  alt="User Avatar"
-                  referrerPolicy="no-referrer"
-                />
+                <Avatar src={authUser?.profilePic} name={authUser?.fullName} alt="User Avatar" />
               </div>
             </div>
 

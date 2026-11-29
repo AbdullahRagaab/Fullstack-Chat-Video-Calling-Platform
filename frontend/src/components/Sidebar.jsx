@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router";
 import useAuthUser from "../hooks/useAuthUser";
+import Avatar from "./Avatar";
 import {
   BellIcon,
   HomeIcon,
@@ -104,7 +105,7 @@ const Sidebar = ({ isOpen, onClose }) => {
           <div className="flex items-center gap-3">
             <div className="avatar">
               <div className="w-10 rounded-full">
-                <img src={authUser?.profilePic} alt="User Avatar" />
+                <Avatar src={authUser?.profilePic} name={authUser?.fullName} alt="User Avatar" />
               </div>
             </div>
 

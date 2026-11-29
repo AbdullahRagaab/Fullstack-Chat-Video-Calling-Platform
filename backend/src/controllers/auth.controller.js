@@ -2,6 +2,7 @@ import { upsertStreamUser } from "../lib/stream.js";
 import { jwtCookieMaxAge, jwtCookieOptions } from "../lib/cookie.js";
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ONBOARDING_FIELDS = ["fullName", "bio", "nativeLanguage", "learningLanguage", "location"];
@@ -49,8 +50,7 @@ export async function signup(req, res) {
       return res.status(400).json({ message: "Email already exists, please use a different one" });
     }
 
-    const idx = Math.floor(Math.random() * 100) + 1; // generate a num between 1-100
-    const randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`;
+    const randomAvatar = `https://api.dicebear.com/9.x/avataaars/svg?seed=${crypto.randomUUID()}`;
 
     const newUser = await User.create({
       email: normalizedEmail,
