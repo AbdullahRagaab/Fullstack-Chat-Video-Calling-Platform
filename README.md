@@ -4,6 +4,8 @@ A language-exchange app: sign up, say which language you speak and which one you
 
 **Live demo:** https://abdullah-polychat.vercel.app
 
+**Demo video:** https://www.linkedin.com/posts/abdullah-ragabb_polychat-the-complete-chat-video-calling-ugcPost-7407839545767014400-5Lgi
+
 > The backend runs on a free Render instance. After some idle time the first request can take 20 to 30 seconds while it wakes up. If login seems stuck, wait a moment and try again.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
