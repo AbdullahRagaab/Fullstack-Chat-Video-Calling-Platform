@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import useAuthUser from "../hooks/useAuthUser";
 import { useQuery } from "@tanstack/react-query";
 import { getStreamToken } from "../lib/api";
@@ -30,20 +30,21 @@ const ChatPage = () => {
 
   const { authUser } = useAuthUser();
 
-  const { data: tokenData } = useQuery({
+  const { data: tokenData, isError: tokenError } = useQuery({
     queryKey: ["streamToken"],
     queryFn: getStreamToken,
     enabled: !!authUser, // this will run only when authUser is available
   });
 
   useEffect(() => {
+    let client;
+    let cancelled = false;
+
     const initChat = async () => {
       if (!tokenData?.token || !authUser) return;
 
       try {
-        console.log("Initializing stream chat client...");
-
-        const client = StreamChat.getInstance(STREAM_API_KEY);
+        client = StreamChat.getInstance(STREAM_API_KEY);
 
         await client.connectUser(
           {
@@ -66,6 +67,7 @@ const ChatPage = () => {
         });
 
         await currChannel.watch();
+        if (cancelled) return;
 
         setChatClient(client);
         setChannel(currChannel);
@@ -78,6 +80,15 @@ const ChatPage = () => {
     };
 
     initChat();
+
+    // disconnect when leaving the chat (avoids duplicate connections and stale channels)
+    return () => {
+      cancelled = true;
+      setChatClient(null);
+      setChannel(null);
+      setLoading(true);
+      client?.disconnectUser().catch(() => {});
+    };
   }, [tokenData, authUser, targetUserId]);
 
   const handleVideoCall = () => {
@@ -92,16 +103,25 @@ const ChatPage = () => {
     }
   };
 
+  if (tokenError) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-3 p-8 text-center">
+        <p>Could not start the chat. Please log in again.</p>
+        <Link to="/" className="btn btn-primary btn-sm">Back to home</Link>
+      </div>
+    );
+  }
+
   if (loading || !chatClient || !channel) return <ChatLoader />;
 
   return (
-    <div className="h-[93vh]">
+    <div className="h-[calc(100dvh-4rem)]">
       <Chat client={chatClient}>
         <Channel channel={channel}>
           <div className="w-full relative">
-            <CallButton handleVideoCall={handleVideoCall} />
             <Window>
               <ChannelHeader />
+              <CallButton handleVideoCall={handleVideoCall} />
               <MessageList />
               <MessageInput focus />
             </Window>

@@ -1,153 +1,128 @@
-# PolyChat - Fullstack Chat & Video Calling App
+# PolyChat
 
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) 
-[![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/) 
-[![React](https://img.shields.io/badge/React-18+-blue.svg)](https://reactjs.org/) 
-[![MongoDB](https://img.shields.io/badge/MongoDB-7+-green.svg)](https://www.mongodb.com/) 
-[![Vite](https://img.shields.io/badge/Vite-5+-pink.svg)](https://vitejs.dev/) 
-[![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3+-blue.svg)](https://tailwindcss.com/) 
-[![PostCSS](https://img.shields.io/badge/PostCSS-8+-lightblue.svg)](https://postcss.org/) 
-[![ESLint](https://img.shields.io/badge/ESLint-8+-yellow.svg)](https://eslint.org/) 
-[![React Router](https://img.shields.io/badge/React_Router-6+-red.svg)](https://reactrouter.com/) 
-[![React Query](https://img.shields.io/badge/React_Query-4+-blueviolet.svg)](https://tanstack.com/query/latest) 
-[![React Hot Toast](https://img.shields.io/badge/React_Hot_Toast-2+-orange.svg)](https://react-hot-toast.com/) 
-[![Lucide React](https://img.shields.io/badge/Lucide_React-0.264+-purple.svg)](https://lucide.dev/) 
-[![DaisyUI](https://img.shields.io/badge/DaisyUI-2+-pink.svg)](https://daisyui.com/) 
-[![Express.js](https://img.shields.io/badge/Express-4+-black.svg)](https://expressjs.com/) 
-[![Stream Chat](https://img.shields.io/badge/Stream_Chat-6+-cyan.svg)](https://getstream.io/chat/) 
-[![JWT](https://img.shields.io/badge/JWT-8+-orange.svg)](https://jwt.io/) 
-[![CORS](https://img.shields.io/badge/CORS-2+-blue.svg)](https://www.npmjs.com/package/cors) 
-[![cookie-parser](https://img.shields.io/badge/cookie_parser-1+-lightgreen.svg)](https://www.npmjs.com/package/cookie-parser) 
-[![dotenv](https://img.shields.io/badge/dotenv-16+-green.svg)](https://www.npmjs.com/package/dotenv)
+A language-exchange app: sign up, say which language you speak and which one you want to learn, find other learners, become friends, then chat and start video calls.
 
+**Live demo:** https://abdullah-polychat.vercel.app
 
+> The backend runs on a free Render instance. After some idle time the first request can take 20 to 30 seconds while it wakes up. If login seems stuck, wait a moment and try again.
 
-## 📋 Description
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-PolyChat is a comprehensive fullstack application that enables real-time messaging and video calling. Built with modern web technologies, it provides a seamless experience for 1-on-1 and group communications, featuring advanced functionalities like screen sharing, recording, and a variety of UI themes. The platform is designed for scalability and ease of deployment.
+## Screenshots
 
-## ✨ Features
+<img width="720" alt="PolyChat screenshot 1" src="https://github.com/user-attachments/assets/2383b575-37bf-4241-b772-f0f4da95b537" />
 
-- **Real-time Messaging**: Instant messaging with typing indicators and emoji reactions
-- **Video Calling**: High-quality 1-on-1 and group video calls with screen sharing and recording capabilities
-- **Authentication**: Secure JWT-based authentication with protected routes
-- **Theming**: 32 unique UI themes for personalized user experience
-- **State Management**: Efficient global state handling using Zustand
-- **Error Handling**: Comprehensive error management on both frontend and backend
-- **Scalable Architecture**: Built with Stream API for robust performance
-- **Deployment Ready**: Optimized for free and easy deployment
+<img width="720" alt="PolyChat screenshot 2" src="https://github.com/user-attachments/assets/c23e3803-42d5-4777-b524-3e5f0f57d985" />
 
-## 📸 Screenshots
+<img width="720" alt="PolyChat screenshot 3" src="https://github.com/user-attachments/assets/955b7542-8382-4cfa-bdf6-f0a615efbdff" />
 
-![Demo App](/frontend/public/screenshot-for-readme.png)
-<img width="1365" height="613" alt="Image" src="https://github.com/user-attachments/assets/2383b575-37bf-4241-b772-f0f4da95b537" />
+<img width="720" alt="PolyChat screenshot 4" src="https://github.com/user-attachments/assets/d0b934f7-64ec-4598-bc29-0f9b605cb0a0" />
 
-<img width="451" height="458" alt="Image" src="https://github.com/user-attachments/assets/c23e3803-42d5-4777-b524-3e5f0f57d985" />
+<img width="720" alt="PolyChat screenshot 5" src="https://github.com/user-attachments/assets/0c47bc1f-ef4c-49bc-9e3e-06aac21f33d1" />
 
-<img width="1349" height="612" alt="Image" src="https://github.com/user-attachments/assets/955b7542-8382-4cfa-bdf6-f0a615efbdff" />
+<img width="720" alt="PolyChat screenshot 6" src="https://github.com/user-attachments/assets/b5e50f7a-4b43-4d6a-a7d7-b4ec79f692c1" />
 
-<img width="1333" height="623" alt="Image" src="https://github.com/user-attachments/assets/d0b934f7-64ec-4598-bc29-0f9b605cb0a0" />
+## Features
 
-<img width="1340" height="621" alt="Image" src="https://github.com/user-attachments/assets/0c47bc1f-ef4c-49bc-9e3e-06aac21f33d1" />
+- **Accounts:** sign up and log in with email and password. Passwords are hashed with bcrypt, the session is a JWT in an httpOnly cookie.
+- **Onboarding:** pick your native language, the language you are learning, a bio, a location and an avatar.
+- **Meet learners:** browse other onboarded users and send friend requests.
+- **Friend requests:** accept incoming requests in the Notifications page and see when your requests were accepted.
+- **Chat:** one-to-one messaging between friends, powered by [Stream Chat](https://getstream.io/chat/) (message history, threads, typing indicators and reactions come from the Stream Chat React components).
+- **Video calls:** start a call from a chat. The call link is sent in the conversation and opens a [Stream Video](https://getstream.io/video/) call.
+- **Profile:** edit your name, bio, location and avatar.
+- **Themes:** 32 DaisyUI themes, saved in the browser.
+- **Responsive:** works on phones (sidebar becomes a slide-in menu).
 
-<img width="1331" height="623" alt="Image" src="https://github.com/user-attachments/assets/b5e50f7a-4b43-4d6a-a7d7-b4ec79f692c1" />
+## Tech stack
 
-<img width="1352" height="620" alt="Image" src="https://github.com/user-attachments/assets/14a20ee2-6909-4dd3-9abf-313af10c5511" />
+| Part | Tools |
+| --- | --- |
+| Frontend | React 19, Vite, React Router 7, TanStack Query, Zustand (theme), Tailwind CSS, DaisyUI, Stream Chat React, Stream Video React SDK |
+| Backend | Node.js, Express, MongoDB with Mongoose, JWT, bcryptjs, helmet, express-rate-limit |
+| Hosting | Vercel (frontend), Render (backend), MongoDB Atlas |
 
-<img width="1337" height="624" alt="Image" src="https://github.com/user-attachments/assets/1380bba4-d3e7-4bdc-8997-34c044645e51" />
+Real-time messaging and calls run through Stream's WebSocket and WebRTC services. The Express API handles accounts, friends and Stream tokens.
 
-<img width="1339" height="606" alt="Image" src="https://github.com/user-attachments/assets/f5340b19-823e-4804-a2ef-e4abe26d6ff9" />
+## Security notes
 
-<img width="1327" height="618" alt="Image" src="https://github.com/user-attachments/assets/b886ca45-ca1d-4aa3-9bbd-6814851409d7" />
+- Passwords are never returned by the API (the user model strips them on serialization).
+- Only the fields you are allowed to edit are saved on onboarding and profile updates.
+- CORS only allows the frontend origins in `backend/src/server.js` (plus `CLIENT_URL`).
+- Login and signup are rate limited, request bodies are size limited, ids are validated.
+- Secrets are only read from environment variables and are never logged.
 
-<img width="688" height="468" alt="Image" src="https://github.com/user-attachments/assets/b3a6d785-bc2f-4ad9-9644-caa19f2ca7a0" />
+## Project structure
 
-# Project Technologies
-
-## Frontend Technologies
-- **React** – JavaScript library for building user interfaces.  
-- **Vite** – Fast build tool and development server.  
-- **Tailwind CSS** – Utility-first CSS framework for styling.  
-- **PostCSS** – CSS processor for enhancements and automation.  
-- **ESLint** – JavaScript/React linting tool for code quality.  
-- **React Router** – Library for client-side routing.  
-- **@tanstack/react-query** – Data fetching and state management library.  
-- **react-hot-toast** – Library for toast notifications.  
-- **lucide-react** – Icon library for React.  
-- **Stream Chat** – SDK for real-time messaging.  
-- **DaisyUI** – Tailwind CSS component library.  
-
-## Backend Technologies
-- **Node.js** – JavaScript runtime for server-side development.  
-- **Express.js** – Web framework for building APIs.  
-- **MongoDB** – NoSQL database.  
-- **Stream Chat** – Chat API for real-time messaging.  
-- **JWT (JSON Web Tokens)** – Authentication and API security.  
-- **CORS** – Middleware for cross-origin resource sharing.  
-- **cookie-parser** – Middleware for parsing cookies.  
-- **dotenv** – Loads environment variables from `.env`.
-
-## 📋 Prerequisites
-
-Before running this application, make sure you have the following installed:
-
-- **Node.js** (version 18 or higher)
-- **MongoDB** (local or cloud instance)
-- **npm** or **yarn** package manager
-
-## 🚀 Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/AbdullahRagaab/Fullstack-Chat-Video-Calling-Platform.git
-   ```
-
-2. **Install backend dependencies:**
-   ```bash
-   cd backend
-   npm install
-   ```
-
-3. **Install frontend dependencies:**
-   ```bash
-   cd ../frontend
-   npm install
-   cd ..
-   ```
-
-## 🔧 Environment Variables
-
-Create `.env` files in both `backend` and `frontend` directories.
-
-### Backend (`.env` in `/backend`)
 ```
-PORT=5001
-MONGO_URI=your_mongo_uri
-STREAM_API_KEY=your_stream_api_key
-STREAM_API_SECRET=your_stream_api_secret
-JWT_SECRET_KEY=your_jwt_secret
-NODE_ENV=development
+backend/
+  src/
+    controllers/   auth, users and friends, Stream token
+    middleware/    auth, rate limit, id validation
+    models/        User, FriendRequest
+    routes/
+    lib/           database, Stream client, cookie options
+    server.js
+frontend/
+  src/
+    pages/         Home, Login, SignUp, Onboarding, Chat, Call, Friends, Notifications, Profile
+    components/    Layout, Navbar, Sidebar, cards, loaders
+    hooks/ lib/ store/ constants/
 ```
 
-### Frontend (`.env` in `/frontend`)
+## Run it locally
+
+You need Node.js 18+, a MongoDB database (local or Atlas) and a free Stream account for the API key and secret.
+
+```bash
+git clone https://github.com/AbdullahRagaab/Fullstack-Chat-Video-Calling-Platform.git
+cd Fullstack-Chat-Video-Calling-Platform
+
+# backend
+cd backend
+cp .env.example .env     # then fill in the values
+npm install
+npm run dev              # http://localhost:5001
+
+# frontend (new terminal)
+cd frontend
+cp .env.example .env     # VITE_API_URL=http://localhost:5001 and your Stream API key
+npm install
+npm run dev              # http://localhost:5173
 ```
-VITE_STREAM_API_KEY=your_stream_api_key
-```
 
-> **Note:** Replace the placeholder values with your actual API keys and database URI.
+### Environment variables
 
-## ▶️ Running the Application
+Backend (`backend/.env`):
 
-1. **Start the backend server:**
-   ```bash
-   cd backend
-   npm run dev
-   ```
+| Name | Purpose |
+| --- | --- |
+| `MONGO_URI` | MongoDB connection string |
+| `JWT_SECRET_KEY` | long random string used to sign login tokens |
+| `STREAM_API_KEY`, `STREAM_API_SECRET` | from your Stream dashboard |
+| `PORT` | optional, default 5001 |
+| `CLIENT_URL` | optional, extra allowed frontend origins (comma separated) |
 
-2. **Start the frontend development server:**
-   ```bash
-   cd frontend
-   npm run dev
-   ```
+Frontend (`frontend/.env`):
 
-*Built with ❤️ using modern web technologies.*
+| Name | Purpose |
+| --- | --- |
+| `VITE_API_URL` | backend origin, for example `http://localhost:5001` |
+| `VITE_STREAM_API_KEY` | Stream API key (public) |
+
+The server stops at startup with a clear message if a required backend variable is missing.
+
+## Deployment
+
+- **Backend (Render):** root `backend`, build `npm install`, start `npm start`, set `NODE_ENV=production` and the variables above. In production the auth cookie is `SameSite=None; Secure`, so the frontend and API can live on different domains.
+- **Frontend (Vercel):** root `frontend`, set `VITE_API_URL` and `VITE_STREAM_API_KEY`. `frontend/vercel.json` rewrites all paths to `index.html` so refreshing a page like `/login` works.
+
+## Known limitations
+
+- Chat is one-to-one only, there are no group chats or group calls.
+- No automated tests yet.
+- The friend list only shows people who accepted a request, there is no "remove friend" yet.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

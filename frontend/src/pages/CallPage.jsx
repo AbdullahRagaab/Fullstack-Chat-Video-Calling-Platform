@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import useAuthUser from "../hooks/useAuthUser";
 import { useQuery } from "@tanstack/react-query";
 import { getStreamToken } from "../lib/api";
@@ -29,15 +29,19 @@ const CallPage = () => {
 
   const { authUser, isLoading } = useAuthUser();
 
-  const { data: tokenData } = useQuery({
+  const { data: tokenData, isError: tokenError } = useQuery({
     queryKey: ["streamToken"],
     queryFn: getStreamToken,
     enabled: !!authUser,
   });
 
   useEffect(() => {
+    let videoClient;
+    let callInstance;
+    let cancelled = false;
+
     const initCall = async () => {
-      if (!tokenData.token || !authUser || !callId) return;
+      if (!tokenData?.token || !authUser || !callId) return;
 
       try {
         console.log("Initializing Stream video client...");
@@ -48,17 +52,16 @@ const CallPage = () => {
           image: authUser.profilePic,
         };
 
-        const videoClient = new StreamVideoClient({
+        videoClient = new StreamVideoClient({
           apiKey: STREAM_API_KEY,
           user,
           token: tokenData.token,
         });
 
-        const callInstance = videoClient.call("default", callId);
+        callInstance = videoClient.call("default", callId);
 
         await callInstance.join({ create: true });
-
-        console.log("Joined call successfully");
+        if (cancelled) return;
 
         setClient(videoClient);
         setCall(callInstance);
@@ -71,13 +74,20 @@ const CallPage = () => {
     };
 
     initCall();
+
+    // leave the call and disconnect when the page closes, so the camera/mic are released
+    return () => {
+      cancelled = true;
+      callInstance?.leave().catch(() => {});
+      videoClient?.disconnectUser().catch(() => {});
+    };
   }, [tokenData, authUser, callId]);
 
-  if (isLoading || isConnecting) return <PageLoader />;
+  if (isLoading || (isConnecting && !tokenError)) return <PageLoader />;
 
   return (
-    <div className="h-screen flex flex-col items-center justify-center">
-      <div className="relative">
+    <div className="h-dvh flex flex-col items-center justify-center">
+      <div className="relative w-full max-w-5xl px-2">
         {client && call ? (
           <StreamVideo client={client}>
             <StreamCall call={call}>
@@ -85,8 +95,9 @@ const CallPage = () => {
             </StreamCall>
           </StreamVideo>
         ) : (
-          <div className="flex items-center justify-center h-full">
+          <div className="flex flex-col items-center justify-center gap-3 text-center p-4">
             <p>Could not initialize call. Please refresh or try again later.</p>
+            <Link to="/" className="btn btn-primary btn-sm">Back to home</Link>
           </div>
         )}
       </div>
@@ -100,7 +111,11 @@ const CallContent = () => {
 
   const navigate = useNavigate();
 
-  if (callingState === CallingState.LEFT) return navigate("/");
+  useEffect(() => {
+    if (callingState === CallingState.LEFT) navigate("/");
+  }, [callingState, navigate]);
+
+  if (callingState === CallingState.LEFT) return null;
 
   return (
     <StreamTheme>

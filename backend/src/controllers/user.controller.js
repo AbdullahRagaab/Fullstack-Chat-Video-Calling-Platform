@@ -1,5 +1,6 @@
 import User from "../models/User.js";
 import FriendRequest from "../models/FriendRequest.js";
+import { upsertStreamUser } from "../lib/stream.js";
 
 export async function getRecommendedUsers(req, res) {
   try {
@@ -12,7 +13,7 @@ export async function getRecommendedUsers(req, res) {
         { _id: { $nin: currentUser.friends } }, // exclude current user's friends
         { isOnboarded: true },
       ],
-    });
+    }).select("fullName profilePic bio nativeLanguage learningLanguage location");
     res.status(200).json(recommendedUsers);
   } catch (error) {
     console.error("Error in getRecommendedUsers controller", error.message);
@@ -153,26 +154,52 @@ export async function getOutgoingFriendReqs(req, res) {
 
 export async function updateProfile(req, res) {
   try {
-    const { fullName, bio, location, profilePic } = req.body;
-
+    const { fullName, bio, location, profilePic } = req.body ?? {};
     const user = req.user;
 
-    if (fullName !== undefined) user.fullName = fullName;
+    const checks = [
+      ["fullName", fullName, 80, true],
+      ["bio", bio, 500, false],
+      ["location", location, 80, false],
+    ];
+    for (const [name, value, max, required] of checks) {
+      if (value === undefined) continue;
+      if (typeof value !== "string" || value.length > max || (required && !value.trim())) {
+        return res.status(400).json({ success: false, message: `Invalid ${name}` });
+      }
+    }
+    if (profilePic !== undefined) {
+      let valid = typeof profilePic === "string" && profilePic.length <= 500;
+      if (valid) {
+        try {
+          valid = ["http:", "https:"].includes(new URL(profilePic).protocol);
+        } catch {
+          valid = false;
+        }
+      }
+      if (!valid) return res.status(400).json({ success: false, message: "Invalid profile picture URL" });
+    }
+
+    if (fullName !== undefined) user.fullName = fullName.trim();
     if (bio !== undefined) user.bio = bio;
     if (location !== undefined) user.location = location;
     if (profilePic !== undefined) user.profilePic = profilePic;
 
     await user.save();
 
-    res.status(200).json({
-      success: true,
-      user,
-    });
+    try {
+      await upsertStreamUser({
+        id: user._id.toString(),
+        name: user.fullName,
+        image: user.profilePic || "",
+      });
+    } catch (streamError) {
+      console.log("Error updating Stream user:", streamError.message);
+    }
+
+    res.status(200).json({ success: true, user });
   } catch (error) {
-    console.error("Update profile error:", error);
-    res.status(500).json({
-      success: false,
-      message: "Server error",
-    });
+    console.error("Update profile error:", error.message);
+    res.status(500).json({ success: false, message: "Server error" });
   }
-};
+}

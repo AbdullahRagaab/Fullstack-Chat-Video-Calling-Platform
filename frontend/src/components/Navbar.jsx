@@ -4,7 +4,7 @@ import { BellIcon, LogOutIcon, VideoIcon, MenuIcon } from "lucide-react";
 import ThemeSelector from "./ThemeSelector";
 import useLogout from "../hooks/useLogout";
 
-const Navbar = ({ onMenuClick }) => {
+const Navbar = ({ onMenuClick, showMenu = true }) => {
   const { authUser } = useAuthUser();
   const location = useLocation();
   const isChatPage = location.pathname?.startsWith("/chat");
@@ -17,18 +17,21 @@ const Navbar = ({ onMenuClick }) => {
         <div className="flex items-center w-full">
 
           {/* MOBILE MENU */}
-          <button
-            onClick={onMenuClick}
-            className="btn btn-ghost lg:hidden mr-2"
-          >
-            <MenuIcon className="h-6 w-6 text-base-content opacity-70" />
-          </button>
+          {showMenu && (
+            <button
+              onClick={onMenuClick}
+              className="btn btn-ghost lg:hidden mr-2"
+              aria-label="Open menu"
+            >
+              <MenuIcon className="h-6 w-6 text-base-content opacity-70" />
+            </button>
+          )}
 
           {/* LOGO - ONLY IN CHAT PAGE */}
           {isChatPage && (
             <Link to="/" className="flex items-center gap-2.5">
               <VideoIcon className="size-9 text-primary" />
-              <span className="text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary tracking-wider">
+              <span className="text-2xl sm:text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary tracking-wider">
                 PolyChat
               </span>
             </Link>
@@ -36,7 +39,7 @@ const Navbar = ({ onMenuClick }) => {
 
           <div className="flex items-center gap-3 sm:gap-4 ml-auto">
             <Link to="/notifications">
-              <button className="btn btn-ghost btn-circle">
+              <button className="btn btn-ghost btn-circle" aria-label="Notifications">
                 <BellIcon className="h-6 w-6 text-base-content opacity-70" />
               </button>
             </Link>
@@ -55,6 +58,7 @@ const Navbar = ({ onMenuClick }) => {
 
             <button
               className="btn btn-ghost btn-circle"
+              aria-label="Log out"
               onClick={logoutMutation}
             >
               <LogOutIcon className="h-6 w-6 text-base-content opacity-70" />

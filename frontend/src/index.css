@@ -32,3 +32,15 @@
 .str-chat__message-input {
   border-top: 1px solid #ddd;
 }
+
+/* mobile: use the full screen for the chat */
+@media (max-width: 640px) {
+  .str-chat__channel {
+    align-items: stretch;
+  }
+
+  .str-chat__container {
+    height: 100% !important;
+    border-radius: 0;
+  }
+}

@@ -27,7 +27,7 @@ const Sidebar = ({ isOpen, onClose }) => {
       <aside
         className={`
           fixed lg:static top-0 left-0 z-50
-          h-screen w-64 bg-base-200 border-r border-base-300
+          h-dvh w-64 bg-base-200 border-r border-base-300
           transform transition-transform duration-300
           ${isOpen ? "translate-x-0" : "-translate-x-full"}
           lg:translate-x-0
@@ -111,10 +111,6 @@ const Sidebar = ({ isOpen, onClose }) => {
             <div className="flex-1">
               <p className="font-semibold text-sm">
                 {authUser?.fullName}
-              </p>
-              <p className="text-xs text-success flex items-center gap-1">
-                <span className="size-2 rounded-full bg-success inline-block" />
-                Online
               </p>
             </div>
           </div>

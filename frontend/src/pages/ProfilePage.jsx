@@ -27,11 +27,16 @@ const ProfilePage = () => {
     queryFn: getUserFriends,
   });
 
-  const { mutate: updateProfileMutation, isLoading: updatingProfile } = useMutation({
+  const { mutate: updateProfileMutation, isPending: updatingProfile } = useMutation({
     mutationFn: updateProfile,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["authUserProfile"] });
+      queryClient.invalidateQueries({ queryKey: ["authUser"] });
+      toast.success("Profile updated");
       setEditMode(false);
+    },
+    onError: (error) => {
+      toast.error(error.response?.data?.message || "Could not update profile");
     },
   });
 
